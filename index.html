@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>MET® Reaction Lights Challenge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Collego il file CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <!-- SCHERMATA 0: DATI BASE + PRIVACY -->
+  <div id="screen-consent" class="screen active">
+    <header class="header">
+      <div class="logo">Riccardo Ceccarelli®</div>
+      <div class="logo">Mental Economy Training®</div>
+    </header>
+
+    <main class="content">
+      <h1>MET® Reaction Lights Challenge</h1>
+      <p class="subtitle">
+        Prima di iniziare il test, inserisci i tuoi dati per ricevere il risultato 
+        e contenuti esclusivi sul Mental Economy Training®.
+      </p>
+
+<form id="consent-form" class="card">
+  <p class="required-note">* Campi obbligatori</p>
+
+
+<div class="input-group">
+  <label for="first-name">Nome<span class="required-star">*</span></label>
+  <input type="text" id="first-name" required />
+</div>
+
+<div class="input-group">
+  <label for="last-name">Cognome<span class="required-star">*</span></label>
+  <input type="text" id="last-name" required />
+</div>
+
+<div class="input-group">
+  <label for="email">Email<span class="required-star">*</span></label>
+  <input type="email" id="email" required />
+</div>
+
+
+  <div class="consent-block">
+    <p class="consent-text">
+     Tratteremo i tuoi dati nel rispetto del Regolamento (UE) 2016/679 (GDPR). 
+      I dati verranno utilizzati per permetterti di svolgere il test e, se lo desideri, 
+      per inviarti comunicazioni su attività, servizi e iniziative di Mental Economy Training® 
+      e Riccardo Ceccarelli®. Puoi revocare il consenso in qualsiasi momento tramite il link 
+      presente nelle nostre email.
+    </p>
+
+    <label class="consent-checkbox">
+      <input type="checkbox" id="privacy-consent" required />
+      <span>
+        Dichiaro di aver letto e compreso l’informativa privacy e acconsento 
+        al trattamento dei miei dati per le finalità connesse all’esecuzione del test.
+      </span>
+    </label>
+
+    <label class="consent-checkbox">
+      <input type="checkbox" id="marketing-consent" />
+      <span>
+        Acconsento a ricevere comunicazioni informative e promozionali 
+        su attività, servizi e iniziative di Mental Economy Training® e Formula Medicine 
+        (finalità di marketing diretto).
+      </span>
+    </label>
+
+    <p class="consent-note">
+      Potrai in ogni momento revocare il consenso e aggiornare le tue preferenze.
+    </p>
+  </div>
+
+  <button type="submit" class="btn-primary">
+    Continua al test
+  </button>
+
+</form>
+
+    </main>
+  </div>
+
+  <!-- SCHERMATA 1: INTRO / DATI UTENTE (nickname, genere, età, sport) -->
+  <div id="screen-intro" class="screen">
+    <header class="header">
+      <div class="logo">Riccardo Ceccarelli®</div>
+      <div class="logo">Mental Economy Training®</div>
+    </header>
+
+    <main class="content">
+      <h1>MET® Reaction Lights Challenge</h1>
+      <p class="subtitle">
+        Metti alla prova i tuoi riflessi e confrontali con quelli degli atleti allenati da Riccardo Ceccarelli.
+      </p>
+
+      <form id="player-form" class="card">
+        <label>
+          Nickname
+          <input type="text" id="nickname" required />
+        </label>
+
+        <label>
+          Genere
+          <select id="gender" required>
+            <option value="">Seleziona...</option>
+            <option value="f">Femmina</option>
+            <option value="m">Maschio</option>
+            <option value="other">Altro</option>
+            <option value="na">Preferisco non dirlo</option>
+          </select>
+        </label>
+
+        <label>
+          Età
+          <select id="age" required>
+            <option value="">Seleziona...</option>
+            <option value="<14">&lt; 14</option>
+            <option value="15-18">15–18</option>
+            <option value="19-25">19–25</option>
+            <option value="26-35">26–35</option>
+            <option value="36-50">36–50</option>
+            <option value="50+">50+</option>
+          </select>
+        </label>
+
+        <label>
+          Sport preferito
+          <select id="sport" required>
+            <option value="">Seleziona...</option>
+            <option value="f1">Formula 1 / Motorsport</option>
+            <option value="sci">Sci alpino</option>
+            <option value="tennis">Tennis</option>
+            <option value="calcio">Calcio</option>
+            <option value="moto">Moto / Endurance</option>
+            <option value="equitazione">Equitazione</option>
+            <option value="vela">Vela</option>
+            <option value="altro">Altro</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn-primary">
+          Inizia il test
+        </button>
+
+        <p class="disclaimer">
+          Questo test è a scopo ludico e divulgativo, ispirato agli esercizi
+          di Mental Economy Training®.
+        </p>
+      </form>
+    </main>
+  </div>
+
+  <!-- SCHERMATA 2: GIOCO / SEMAFORO -->
+  <div id="screen-game" class="screen">
+    <header class="header">
+      <div class="logo">MET® Reaction Test</div>
+    </header>
+
+    <main class="content">
+      <h2 id="game-title">Preparati alla partenza</h2>
+      <p id="game-instructions">
+        Quando clicchi su "Pronto", le luci rosse si accenderanno una alla volta. 
+        Aspetta che si spengano e poi clicca il più velocemente possibile!
+      </p>
+
+      <div class="card game-card">
+        <div id="lights">
+          <div class="light"></div>
+          <div class="light"></div>
+          <div class="light"></div>
+          <div class="light"></div>
+          <div class="light"></div>
+        </div>
+
+        <button id="start-round" class="btn-primary">
+          Pronto
+        </button>
+
+        <div id="click-area">
+          <p id="click-message">
+            Aspetta le luci... non cliccare ancora!
+          </p>
+        </div>
+
+        <p id="feedback" class="feedback"></p>
+      </div>
+
+      <button id="back-to-intro" class="btn-secondary small-btn">
+        Torna indietro
+      </button>
+    </main>
+  </div>
+
+  <!-- SCHERMATA 3: RISULTATO -->
+  <div id="screen-result" class="screen">
+    <header class="header">
+      <div class="logo">Risultato MET®</div>
+    </header>
+
+    <main class="content">
+      <h2>Il tuo tempo di reazione</h2>
+
+      <div class="card">
+        <p class="result-nickname">
+          <span id="result-nickname"></span>
+        </p>
+        <p class="result-time">
+          Tempo: <span id="result-time"></span> secondi
+        </p>
+        <p class="result-benchmark">
+          Confronto con atleti élite: 
+          <span id="result-benchmark-text"></span>
+        </p>
+        <p class="result-comment" id="result-comment"></p>
+      </div>
+
+      <div class="card">
+        <h3>Tempi di riferimento (indicativi)</h3>
+        <ul class="benchmark-list">
+          <li>Pilota F1 Pro: ~0,22 s</li>
+          <li>Sciatrice Elite: ~0,24 s</li>
+          <li>Tennista Top 10: ~0,23 s</li>
+          <li>Calciatore professionista: ~0,26 s</li>
+        </ul>
+        <p class="note">
+          Valori puramente indicativi, per creare un confronto ludico 
+          e spiegare il lavoro sul Mental Economy Training®.
+        </p>
+      </div>
+
+      <div class="buttons-row">
+        <button id="play-again" class="btn-primary">
+          Riprova il test
+        </button>
+        <button id="go-home" class="btn-secondary">
+          Torna alla home del test
+        </button>
+      </div>
+    </main>
+  </div>
+</div>
+
+
+  <!-- Collego il file JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
+
